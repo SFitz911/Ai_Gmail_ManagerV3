@@ -25,6 +25,9 @@ schedule==1.2.2
 flask==3.0.3
 flask-cors==5.0.0
 
+# Security & Encryption
+cryptography==41.0.7
+
 # Development dependencies (optional)
 # pytest==8.3.3
 # black==24.8.0
