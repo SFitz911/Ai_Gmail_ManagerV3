@@ -1,0 +1,160 @@
+# Gmail AI Manager - Git Ignore File
+# This ensures sensitive data stays local and doesn't get pushed to GitHub
+
+# ===========================================
+# CRITICAL: Credentials and Sensitive Data
+# ===========================================
+credentials/gmail_credentials.env
+credentials/*.env
+*.env
+.env
+.env.local
+.env.production
+.env.staging
+
+# API Keys and Tokens
+*_key.txt
+*_token.txt
+api_keys.json
+secrets.json
+config/secrets.json
+
+# ===========================================
+# Database Files (Keep local data)
+# ===========================================
+*.db
+*.sqlite
+*.sqlite3
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+
+# ===========================================
+# Python
+# ===========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+gmail_ai_env/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ===========================================
+# IDE and Editor Files
+# ===========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ===========================================
+# Logs and Temporary Files
+# ===========================================
+*.log
+logs/
+temp/
+tmp/
+*.tmp
+*.temp
+
+# ===========================================
+# Generated Files
+# ===========================================
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.hdf5
+*.model
+
+# Reports and Output
+reports/
+output/
+analytics_output/
+final_report_*.json
+master_report_*.json
+
+# ===========================================
+# OS Generated Files
+# ===========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ===========================================
+# Backup Files
+# ===========================================
+*.bak
+*.backup
+*.old
+*~
+
+# ===========================================
+# Jupyter Notebooks
+# ===========================================
+.ipynb_checkpoints/
+
+# ===========================================
+# Testing
+# ===========================================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# ===========================================
+# Documentation Build
+# ===========================================
+docs/_build/
+site/
+
+# ===========================================
+# Archive and Old Versions (Optional - uncomment if you want to exclude)
+# ===========================================
+# archive/
+# old_versions/
+
+# ===========================================
+# Keep These Files (Important for the project)
+# ===========================================
+!credentials/gmail_credentials_template.env
+!requirements.txt
+!README.md
+!docs/
+!*.py
+!*.bat
+!*.vbs
+!*.md

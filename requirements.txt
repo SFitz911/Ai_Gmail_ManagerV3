@@ -1,0 +1,31 @@
+# Gmail Email Classifier Requirements
+# Core dependencies for email processing and machine learning
+
+# Email processing
+python-dotenv==1.1.0
+imaplib2==3.6
+
+# Machine Learning
+scikit-learn==1.5.2
+pandas==2.3.0
+numpy==2.3.0
+joblib==1.4.2
+
+# Text processing
+nltk==3.9.1
+
+# Advanced Analytics & Visualization
+matplotlib==3.9.2
+seaborn==0.13.2
+
+# Automation & Scheduling
+schedule==1.2.2
+
+# API & Mobile Support
+flask==3.0.3
+flask-cors==5.0.0
+
+# Development dependencies (optional)
+# pytest==8.3.3
+# black==24.8.0
+# flake8==7.1.1
