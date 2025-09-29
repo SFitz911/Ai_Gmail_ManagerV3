@@ -1,37 +1,36 @@
-# Gmail AI Manager - Git Ignore File
-# This ensures sensitive data stays local and doesn't get pushed to GitHub
+# AI Gmail Manager V3 - Git Ignore File
+# This file tells Git which files NOT to include in the repository
 
-# ===========================================
-# CRITICAL: Credentials and Sensitive Data
-# ===========================================
+# ======================
+# SECURITY & CREDENTIALS
+# ======================
+# Never commit passwords or personal information!
 credentials/gmail_credentials.env
-credentials/*.env
 *.env
 .env
-.env.local
-.env.production
-.env.staging
-
-# API Keys and Tokens
-*_key.txt
-*_token.txt
-api_keys.json
+gmail_credentials.env
+app_passwords.txt
 secrets.json
-config/secrets.json
 
-# ===========================================
-# Database Files (Keep local data)
-# ===========================================
+# ======================
+# DATABASES & DATA FILES
+# ======================
+# Don't commit user data or AI training data
 *.db
 *.sqlite
 *.sqlite3
-data/*.db
-data/*.sqlite
-data/*.sqlite3
+smart_learning.db
+email_data.db
+training_data.db
+user_data/
+email_cache/
+*.pkl
+*.joblib
 
-# ===========================================
-# Python
-# ===========================================
+# ======================
+# PYTHON FILES
+# ======================
+# Python cache and compiled files
 __pycache__/
 *.py[cod]
 *$py.class
@@ -49,24 +48,28 @@ parts/
 sdist/
 var/
 wheels/
-pip-wheel-metadata/
 share/python-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
 MANIFEST
 
-# Virtual Environment
-gmail_ai_env/
+# ======================
+# VIRTUAL ENVIRONMENTS
+# ======================
+# Python virtual environments
 venv/
 env/
 ENV/
 env.bak/
 venv.bak/
+.venv/
+.env/
 
-# ===========================================
-# IDE and Editor Files
-# ===========================================
+# ======================
+# IDE & EDITOR FILES
+# ======================
+# Various code editors and IDEs
 .vscode/
 .idea/
 *.swp
@@ -75,36 +78,24 @@ venv.bak/
 .DS_Store
 Thumbs.db
 
-# ===========================================
-# Logs and Temporary Files
-# ===========================================
-*.log
+# ======================
+# LOGS & TEMPORARY FILES
+# ======================
+# Application logs and temporary files
 logs/
-temp/
-tmp/
+*.log
 *.tmp
 *.temp
+debug.log
+error.log
+app.log
+temp/
+tmp/
 
-# ===========================================
-# Generated Files
-# ===========================================
-*.pkl
-*.pickle
-*.joblib
-*.h5
-*.hdf5
-*.model
-
-# Reports and Output
-reports/
-output/
-analytics_output/
-final_report_*.json
-master_report_*.json
-
-# ===========================================
-# OS Generated Files
-# ===========================================
+# ======================
+# SYSTEM FILES
+# ======================
+# Operating system files
 .DS_Store
 .DS_Store?
 ._*
@@ -112,49 +103,103 @@ master_report_*.json
 .Trashes
 ehthumbs.db
 Thumbs.db
+desktop.ini
 
-# ===========================================
-# Backup Files
-# ===========================================
+# ======================
+# BACKUP & ARCHIVE FILES
+# ======================
+# Backup files and archives
 *.bak
 *.backup
 *.old
-*~
+*.orig
+*.zip
+*.tar.gz
+*.rar
+backups/
+archives/
 
-# ===========================================
-# Jupyter Notebooks
-# ===========================================
-.ipynb_checkpoints/
+# ======================
+# USER SPECIFIC FILES
+# ======================
+# Files that are specific to individual users
+user_settings.json
+personal_config.ini
+my_emails.csv
+email_export.xlsx
+screenshots/personal/
+test_data/
 
-# ===========================================
-# Testing
-# ===========================================
+# ======================
+# DEVELOPMENT & TESTING
+# ======================
+# Development and testing artifacts
 .pytest_cache/
 .coverage
 htmlcov/
 .tox/
-.nox/
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+test_results/
+test_output/
 
-# ===========================================
-# Documentation Build
-# ===========================================
+# ======================
+# JUPYTER NOTEBOOKS
+# ======================
+# Jupyter notebook checkpoints
+.ipynb_checkpoints
+
+# ======================
+# DOCUMENTATION BUILD
+# ======================
+# Documentation build files
 docs/_build/
+docs/build/
 site/
 
-# ===========================================
-# Archive and Old Versions (Optional - uncomment if you want to exclude)
-# ===========================================
-# archive/
-# old_versions/
+# ======================
+# PACKAGE MANAGERS
+# ======================
+# Package manager files
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# ===========================================
-# Keep These Files (Important for the project)
-# ===========================================
-!credentials/gmail_credentials_template.env
+# ======================
+# CUSTOM IGNORE PATTERNS
+# ======================
+# Add your own patterns here
+
+# Large email exports
+email_exports/
+*.mbox
+*.eml
+
+# User screenshots (keep example screenshots)
+screenshots/user_*
+screenshots/personal/
+my_screenshots/
+
+# Configuration backups
+config_backup/
+settings_backup/
+
+# Performance test files
+performance_test/
+benchmark_results/
+
+# ======================
+# ALLOW THESE FILES
+# ======================
+# Make sure these important files are NOT ignored
 !requirements.txt
 !README.md
-!docs/
-!*.py
-!*.bat
-!*.vbs
-!*.md
+!LICENSE
+!.gitignore
+!INSTALL_AND_RUN.bat
+!screenshots/example-*
+!credentials/gmail_credentials_template.env

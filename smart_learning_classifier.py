@@ -7,6 +7,7 @@ Adaptive ML system that learns from user feedback
 import sqlite3
 import json
 import pickle
+import time
 import numpy as np
 from datetime import datetime, timedelta
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -147,34 +148,55 @@ class SmartLearningClassifier:
         conn.commit()
         conn.close()
         
-        # Trigger retraining if we have enough new feedback
-        self.check_retrain_trigger()
+        # Only check for retraining occasionally, not after every feedback
+        # This prevents the constant retraining issue
+        if not hasattr(self, '_feedback_count'):
+            self._feedback_count = 0
+        self._feedback_count += 1
+        
+        # Only check retraining trigger every 10 feedback records
+        if self._feedback_count % 10 == 0:
+            self.check_retrain_trigger()
     
     def check_retrain_trigger(self):
         """Check if model should be retrained based on new feedback"""
+        # Check if we recently retrained to avoid constant retraining
+        if hasattr(self, '_last_retrain_time'):
+            time_since_last = time.time() - self._last_retrain_time
+            if time_since_last < 300:  # Don't retrain more than once every 5 minutes
+                return
+        
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
         
-        # Check how much new feedback we have
+        # Check how much new feedback we have since last retrain
         cursor.execute('''
             SELECT COUNT(*) FROM training_feedback 
-            WHERE feedback_date > datetime('now', '-7 days')
+            WHERE feedback_date > datetime('now', '-1 hour')
         ''')
         recent_feedback = cursor.fetchone()[0]
         
         # Check correction rate
         cursor.execute('''
             SELECT COUNT(*) FROM training_feedback 
-            WHERE is_correction = 1 AND feedback_date > datetime('now', '-7 days')
+            WHERE is_correction = 1 AND feedback_date > datetime('now', '-1 hour')
         ''')
         recent_corrections = cursor.fetchone()[0]
         
         conn.close()
         
-        # Retrain if we have enough feedback or high correction rate
-        if recent_feedback >= 10 or (recent_corrections > 0 and recent_corrections / max(recent_feedback, 1) > 0.3):
+        # Only retrain if we have significant feedback AND high correction rate
+        # Increased thresholds to prevent constant retraining
+        if recent_feedback >= 50 or (recent_corrections >= 5 and recent_corrections / max(recent_feedback, 1) > 0.5):
             print("Triggering model retraining based on user feedback...")
+            self._last_retrain_time = time.time()
             self.retrain_model()
+    
+    def force_retrain(self):
+        """Force a manual retrain regardless of thresholds"""
+        print("Manual retraining requested...")
+        self._last_retrain_time = time.time()
+        self.retrain_model()
     
     def load_or_create_model(self):
         """Load existing model or create new one"""
