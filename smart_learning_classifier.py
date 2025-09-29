@@ -154,8 +154,8 @@ class SmartLearningClassifier:
             self._feedback_count = 0
         self._feedback_count += 1
         
-        # Only check retraining trigger every 10 feedback records
-        if self._feedback_count % 10 == 0:
+        # Only check retraining trigger every 50 feedback records to prevent constant retraining
+        if self._feedback_count % 50 == 0:
             self.check_retrain_trigger()
     
     def check_retrain_trigger(self):
@@ -186,8 +186,8 @@ class SmartLearningClassifier:
         conn.close()
         
         # Only retrain if we have significant feedback AND high correction rate
-        # Increased thresholds to prevent constant retraining
-        if recent_feedback >= 50 or (recent_corrections >= 5 and recent_corrections / max(recent_feedback, 1) > 0.5):
+        # Very conservative thresholds to prevent constant retraining
+        if recent_feedback >= 100 or (recent_corrections >= 10 and recent_corrections / max(recent_feedback, 1) > 0.6):
             print("Triggering model retraining based on user feedback...")
             self._last_retrain_time = time.time()
             self.retrain_model()
