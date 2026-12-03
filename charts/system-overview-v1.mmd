@@ -1,0 +1,103 @@
+%% system-overview-v1.mmd
+%% Gmail AI Manager V3 system. Tkinter GUI and Flask mobile API share core modules, read Gmail over IMAP, and keep data in local SQLite and files. Demo and dry run default on.
+%% House palette from charts/README.md: dark fill, vivid stroke. Arrow color is the origin layer.
+%% linkStyle index N is edge N in the order below.
+
+flowchart TB
+  subgraph RUN["1 · Launch"]
+    LAUNCH["Windows launchers<br/>INSTALL_AND_RUN.bat · LAUNCH_DASHBOARD.bat"]
+  end
+
+  subgraph OPS["2 · Operators and clients"]
+    USER["Operator<br/>desktop user"]
+    CLIENT["Mobile app<br/>JSON over HTTP"]
+  end
+
+  subgraph ENTRY["3 · Entry points"]
+    GUI["Tkinter GUI<br/>gui/Ai_Gmail_ManagerV3_GUI.py"]
+    MODE["Demo or Live switch<br/>demo and dry run on by default"]
+    API["Flask REST API<br/>mobile_api.py<br/>/api/dashboard · /api/learning"]
+  end
+
+  subgraph CORE["4 · Core modules"]
+    LEARN["Smart learning<br/>TF-IDF and Naive Bayes"]
+    ANALYTICS["Email analytics<br/>daily report · charts"]
+    BI["Business intelligence<br/>rate sheets · invoices · DOT"]
+    AUTO["Email automation<br/>rules and schedules"]
+  end
+
+  subgraph EXT["5 · Gmail and credentials"]
+    GMAIL["Gmail mailbox<br/>IMAP read and label"]
+    CRED["Login secrets<br/>dotenv and Fernet store"]
+  end
+
+  subgraph STORE["6 · Storage"]
+    DB["SQLite databases<br/>written by core modules"]
+    FILES["Local files<br/>data JSON and CSV · analytics PNG"]
+  end
+
+  subgraph LEGEND["Legend · node and arrow colors"]
+    direction LR
+    C_GREEN["Green · launch"]
+    C_ORANGE["Orange · operators and entry points"]
+    C_PURPLE["Purple · ML"]
+    C_TEAL["Teal · core modules"]
+    C_AMBER["Amber · credentials"]
+    C_BLUE["Blue · Gmail and storage"]
+  end
+
+  LAUNCH -->|starts| GUI
+  USER -->|uses| GUI
+  CLIENT -->|HTTP calls| API
+  GUI -->|sets| MODE
+  GUI -->|loads login| CRED
+  GUI -->|fetch and label| GMAIL
+  MODE -->|live actions| GMAIL
+  GUI -->|classify| LEARN
+  API -->|stats and feedback| LEARN
+  API -->|dashboard data| ANALYTICS
+  API -->|business reports| BI
+  API -->|automation stats| AUTO
+  CRED -->|login| GMAIL
+  GMAIL -->|messages| GUI
+  LEARN -->|model and feedback| DB
+  ANALYTICS -->|logs| DB
+  ANALYTICS -->|PNG charts| FILES
+  BI -->|records| DB
+  AUTO -->|rules and runs| DB
+
+  style LAUNCH fill:#14532d,stroke:#4ade80,color:#dcfce7,stroke-width:2px
+  style USER fill:#7c2d12,stroke:#fb923c,color:#ffedd5,stroke-width:2px
+  style CLIENT fill:#7c2d12,stroke:#fb923c,color:#ffedd5,stroke-width:2px
+  style GUI fill:#7c2d12,stroke:#fb923c,color:#ffedd5,stroke-width:2px
+  style MODE fill:#7c2d12,stroke:#fb923c,color:#ffedd5,stroke-width:2px
+  style API fill:#7c2d12,stroke:#fb923c,color:#ffedd5,stroke-width:2px
+  style LEARN fill:#3b0764,stroke:#c084fc,color:#f3e8ff,stroke-width:2px
+  style ANALYTICS fill:#134e4a,stroke:#2dd4bf,color:#ccfbf1,stroke-width:2px
+  style BI fill:#134e4a,stroke:#2dd4bf,color:#ccfbf1,stroke-width:2px
+  style AUTO fill:#134e4a,stroke:#2dd4bf,color:#ccfbf1,stroke-width:2px
+  style CRED fill:#78350f,stroke:#fbbf24,color:#fef3c7,stroke-width:2px
+  style GMAIL fill:#1e3a5f,stroke:#60a5fa,color:#e0f2fe,stroke-width:2px
+  style DB fill:#1e3a5f,stroke:#60a5fa,color:#e0f2fe,stroke-width:2px
+  style FILES fill:#1e3a5f,stroke:#60a5fa,color:#e0f2fe,stroke-width:2px
+  style C_GREEN fill:#14532d,stroke:#4ade80,color:#dcfce7,stroke-width:2px
+  style C_ORANGE fill:#7c2d12,stroke:#fb923c,color:#ffedd5,stroke-width:2px
+  style C_PURPLE fill:#3b0764,stroke:#c084fc,color:#f3e8ff,stroke-width:2px
+  style C_TEAL fill:#134e4a,stroke:#2dd4bf,color:#ccfbf1,stroke-width:2px
+  style C_AMBER fill:#78350f,stroke:#fbbf24,color:#fef3c7,stroke-width:2px
+  style C_BLUE fill:#1e3a5f,stroke:#60a5fa,color:#e0f2fe,stroke-width:2px
+
+  style RUN fill:#052e16,stroke:#4ade80,color:#dcfce7
+  style OPS fill:#431407,stroke:#fb923c,color:#ffedd5
+  style ENTRY fill:#431407,stroke:#fb923c,color:#ffedd5
+  style CORE fill:#042f2e,stroke:#2dd4bf,color:#ccfbf1
+  style EXT fill:#0c1a2e,stroke:#60a5fa,color:#e0f2fe
+  style STORE fill:#0c1a2e,stroke:#60a5fa,color:#e0f2fe
+  style LEGEND fill:#1f2937,stroke:#6b7280,color:#e5e7eb
+
+  linkStyle 0 stroke:#4ade80,stroke-width:2px
+  linkStyle 1,2,3,4,5,6,7,8,9,10,11 stroke:#fb923c,stroke-width:2px
+  linkStyle 12 stroke:#fbbf24,stroke-width:2px
+  linkStyle 13 stroke:#60a5fa,stroke-width:2px
+  linkStyle 14 stroke:#c084fc,stroke-width:2px
+  linkStyle 15,16,17,18 stroke:#2dd4bf,stroke-width:2px
